@@ -50,6 +50,8 @@ Manual safe tests:
 ```bash
 ~/.pi/agent/self-learning/run-cycle.ts --test-notification
 ~/.pi/agent/self-learning/run-cycle.ts --no-llm
+~/.pi/agent/self-learning/run-cycle.ts --autodream-review-fixture persisted
+~/.pi/agent/self-learning/run-cycle.ts --autodream-review-fixture repeat
 ```
 
 Real scout run, uses GPT 5.5 xhigh:
@@ -120,7 +122,10 @@ evalFailed, scoutNoop, dgmStage, steppingStoneSaved -> no sound
 ~/.pi/agent/state/pi-learnings/learnings.jsonl
 ~/.pi/agent/state/pi-learnings/candidates.jsonl
 ~/.pi/agent/state/pi-learnings/mutations.jsonl
+~/.pi/agent/state/pi-learnings/supervised-queue.jsonl
 ~/.pi/agent/state/pi-learnings/notifications.jsonl
 ```
+
+Persistent AutoDream open targets are routed to `supervised-queue.jsonl` as `manual-review` records with `approvalRequired=true`; the cycle only points to inspection/consolidation commands and does not run AutoDream consolidation automatically.
 
 `mutations.jsonl` is reserved for approved/applied changes; proposed candidates are not applied mutations.
